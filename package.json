@@ -1,0 +1,23 @@
+{
+  "name": "truth-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "THE TRUTH LAB, version autonome : le laboratoire de l’esprit critique du MUSEUM 2046 (défi A2TS « Info ou intox ? »).",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/serveur.js",
+    "test": "npm run build && node --test --test-concurrency=1 dist/test/truthlab.test.js dist/test/verite.test.js"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "7.0.2"
+  }
+}

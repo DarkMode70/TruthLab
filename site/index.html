@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Truth Lab, le laboratoire de l’esprit critique — MUSEUM 2046</title>
+  <meta name="description" content="Analysez une information, découvrez ses indices de fiabilité et développez votre esprit critique grâce à l’intelligence artificielle et aux mathématiques.">
+  <meta name="theme-color" content="#050814">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/laboratoire.css">
+  <link rel="stylesheet" href="css/truthlab.css">
+</head>
+<body data-page="laboratoire">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="tl-header">
+    <div class="container tl-header__inner">
+      <a class="brand" href="./">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="14.5" fill="none" stroke="#D9B26F" stroke-width="1.5"/>
+          <circle cx="16" cy="13.5" r="9" fill="none" stroke="#4C8DFF" stroke-width="1.2"/>
+          <circle cx="16" cy="11.5" r="4" fill="none" stroke="#8DB5FF" stroke-width="1"/>
+          <circle cx="16" cy="10.5" r="1.6" fill="#F3F5FB"/>
+        </svg>
+        <span class="brand__name"><span lang="en">THE TRUTH LAB</span></span>
+      </a>
+      <p class="tl-header__by">Un laboratoire du <span lang="en">MUSEUM 2046</span></p>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <!-- ========== Introduction ========== -->
+    <section class="page-hero lab-hero" aria-labelledby="page-title">
+      <div class="container lab-hero__inner">
+        <p class="lab-hero__brand"><span lang="en">The Truth Lab</span>, le laboratoire de l’esprit critique</p>
+        <h1 class="page-hero__title" id="page-title">Bienvenue au <span lang="en">Truth Lab</span></h1>
+        <p class="lab-hero__subtitle">Une information mérite d’être examinée avant d’être partagée.</p>
+        <p class="page-hero__intro">
+          Analysez une affirmation, découvrez les indices de fiabilité et développez votre esprit critique grâce à l’intelligence artificielle et aux mathématiques.
+        </p>
+        <ol class="lab-steps" role="list">
+          <li class="lab-steps__item"><span class="lab-steps__number" aria-hidden="true">1</span>Collez une information.</li>
+          <li class="lab-steps__item"><span class="lab-steps__number" aria-hidden="true">2</span>Analysez les indices.</li>
+          <li class="lab-steps__item"><span class="lab-steps__number" aria-hidden="true">3</span>Comprenez le résultat.</li>
+        </ol>
+        <p class="lab-hero__slogan">Ne croyez pas tout. Comprenez, vérifiez, réfléchissez.</p>
+      </div>
+    </section>
+
+    <!-- ========== The bench: the text and the three examples ========== -->
+    <section class="section lab-bench" aria-labelledby="bench-title">
+      <div class="container lab-bench__grid">
+        <form class="lab-form" data-lab-form novalidate>
+          <h2 class="lab-form__title" id="bench-title">
+            <label for="lab-text">Quelle information souhaitez-vous examiner ?</label>
+          </h2>
+          <textarea class="lab-form__text" id="lab-text" name="texte" rows="9" maxlength="5000" spellcheck="true"
+            placeholder="Collez ici un article, une affirmation, un message ou une information que vous souhaitez vérifier..."
+            aria-describedby="lab-count lab-privacy lab-error"></textarea>
+          <div class="lab-form__meta">
+            <p class="lab-form__count" id="lab-count" data-lab-count aria-live="polite">0 / 5 000 caractères</p>
+            <a class="text-link lab-form__examples-link" href="#exemples" data-lab-to-examples>Choisir un exemple</a>
+          </div>
+          <p class="error-message lab-form__error" id="lab-error" data-lab-error role="alert" hidden></p>
+          <div class="lab-form__actions">
+            <button class="btn btn--primary btn--grand" type="submit" data-lab-submit>Analyser l’information</button>
+            <button class="btn btn--ghost btn--grand" type="button" data-lab-clear>Effacer le texte</button>
+          </div>
+          <p class="lab-form__privacy" id="lab-privacy">
+            Votre texte est envoyé à Google Gemini, par le serveur du laboratoire, pour être analysé. Le musée ne l’enregistre pas, mais Google peut le conserver : n’y mettez pas d’informations personnelles. Le dernier rapport reste affiché tant que cet onglet est ouvert.
+          </p>
+          <label class="lab-form__keep">
+            <input type="checkbox" data-lab-keep>
+            Garder mes analyses sur cet appareil (5 au plus, effaçables à tout moment)
+          </label>
+          <p class="lab-form__status" data-lab-status role="status"></p>
+        </form>
+
+        <aside class="lab-samples" id="exemples" aria-labelledby="samples-title" tabindex="-1">
+          <h2 class="lab-samples__title" id="samples-title">Trois exemples pour la démonstration</h2>
+          <p class="lab-samples__intro">Un clic remplit la zone de texte. Lancez ensuite l’analyse pour voir comment le laboratoire réagit.</p>
+          <ul class="lab-samples__list" role="list" data-lab-examples>
+            <!-- Filled by js/laboratoire.js from data/laboratoire.js -->
+          </ul>
+        </aside>
+      </div>
+
+      <div class="container lab-history" data-lab-history hidden>
+        <h2 class="lab-history__title">Vos analyses récentes, sur cet appareil</h2>
+        <ul class="lab-history__list" role="list" data-lab-history-list></ul>
+        <button class="btn btn--ghost lab-history__clear" type="button" data-lab-history-clear>Effacer l’historique</button>
+      </div>
+    </section>
+
+    <!-- ========== The analysis, step by step (only the real steps) ========== -->
+    <section class="section section--abyss lab-run" data-lab-run aria-labelledby="run-title" hidden>
+      <div class="container">
+        <h2 class="section-title" id="run-title">L’analyse en cours</h2>
+        <p class="section-intro">Chaque étape s’allume quand le serveur la commence réellement, et affiche son temps réel une fois terminée.</p>
+        <ol class="lab-progress" role="list" data-lab-progress></ol>
+      </div>
+    </section>
+
+    <!-- ========== The investigation report ========== -->
+    <section class="section lab-report" data-lab-report aria-labelledby="report-title" tabindex="-1" hidden>
+      <div class="container" data-lab-report-body></div>
+    </section>
+
+    <!-- ========== Critical thinking ========== -->
+    <section class="section section--abyss lab-learn" id="esprit-critique" aria-labelledby="learn-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title" id="learn-title">Développez votre esprit critique</h2>
+          <p class="section-intro">Le laboratoire peut se tromper. Ces six réflexes, eux, marchent partout, même sans ordinateur.</p>
+        </div>
+        <div class="lab-cards" data-lab-cards>
+          <!-- Filled by js/laboratoire.js -->
+        </div>
+
+        <section class="lab-quiz" aria-labelledby="quiz-title">
+          <h3 class="lab-quiz__title" id="quiz-title">Le défi : fiable, trompeuse, opinion ou invérifiable ?</h3>
+          <div data-lab-quiz>
+            <!-- Filled by js/laboratoire.js -->
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========== The method ========== -->
+    <section class="section lab-method" id="methode" aria-labelledby="method-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 class="section-title" id="method-title">La méthode, sans boîte noire</h2>
+          <p class="section-intro">L’IA aide à lire le texte. Elle ne donne jamais la note : un barème public, écrit ci-dessous, calcule l’indice.</p>
+        </div>
+
+        <ol class="lab-roles" role="list">
+          <li class="lab-roles__item">
+            <h3 class="lab-roles__who">Notre code mesure</h3>
+            <p>Il compte les nombres, les points d’exclamation, les majuscules, et repère sept familles de mots souvent utilisées pour manipuler (urgence, mots absolus, complot, émotion…). Sans IA : le résultat est toujours le même.</p>
+          </li>
+          <li class="lab-roles__item">
+            <h3 class="lab-roles__who">Gemini observe</h3>
+            <p>Il découpe le texte en affirmations et décrit chacune selon une grille fixe : source citée, vérifiable ou non, précise ou floue, erreurs de raisonnement. Sa réponse suit un schéma JSON strict, contrôlé par le serveur.</p>
+          </li>
+          <li class="lab-roles__item">
+            <h3 class="lab-roles__who">Google cherche</h3>
+            <p>Gemini confronte les affirmations à la recherche Google. Un verdict ne compte que s’il est appuyé par au moins un lien fourni par Google : aucun lien n’est écrit par l’IA.</p>
+          </li>
+          <li class="lab-roles__item">
+            <h3 class="lab-roles__who">Le barème calcule</h3>
+            <p>Des règles publiques transforment ces observations en notes de 0 à 5, puis la formule calcule l’indice, la couverture, la fourchette et l’incertitude.</p>
+          </li>
+        </ol>
+
+        <div class="lab-method__grid">
+          <div class="lab-method__block">
+            <h3 class="lab-method__heading">Six critères, six poids</h3>
+            <table class="lab-table">
+              <caption class="visually-hidden">Les critères de l’indice et leur poids</caption>
+              <thead><tr><th scope="col">Critère</th><th scope="col">Poids</th></tr></thead>
+              <tbody>
+                <tr><td>Qualité et traçabilité des sources</td><td>25 %</td></tr>
+                <tr><td>Solidité des preuves</td><td>25 %</td></tr>
+                <tr><td>Cohérence logique</td><td>20 %</td></tr>
+                <tr><td>Vérifiabilité des affirmations</td><td>15 %</td></tr>
+                <tr><td>Contexte et précision</td><td>10 %</td></tr>
+                <tr><td>Indices de manipulation du langage (5 = aucun indice)</td><td>5 %</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td>100 %</td></tr></tfoot>
+            </table>
+            <p class="lab-method__note">Chaque critère reçoit une note de 0 (très faible) à 5 (excellent), ou « non évaluable » quand l’information manque. Un critère non évaluable ne vaut jamais zéro : l’absence de preuve n’est pas une preuve du contraire.</p>
+          </div>
+
+          <div class="lab-method__block">
+            <h3 class="lab-method__heading">Les formules</h3>
+            <dl class="lab-formulas">
+              <dt>Indice de fiabilité des éléments examinés</dt>
+              <dd><span class="lab-formula">Indice = Σ (poids × note ÷ 5) ÷ Σ poids évalués × 100</span> La somme ne porte que sur les critères évalués.</dd>
+              <dt>Couverture de l’analyse</dt>
+              <dd><span class="lab-formula">Couverture = Σ poids évalués</span> Sous 80 %, le laboratoire ne conclut pas : « Évaluation insuffisante pour établir une conclusion fiable ». Sans les preuves extérieures (25 %), il ne conclut donc jamais.</dd>
+              <dt>Fourchette possible</dt>
+              <dd><span class="lab-formula">De Σ points à Σ points + Σ poids manquants</span> C’est l’indice si chaque critère manquant valait 0, ou 5.</dd>
+              <dt>Incertitude</dt>
+              <dd><span class="lab-formula">Incertitude = 100 − couverture × (0,5 + 0,4 × part vérifiée)</span> La part vérifiée est la part des affirmations factuelles confrontées à des sources. Le minimum est 10 % : une analyse automatique garde toujours une marge d’erreur.</dd>
+            </dl>
+          </div>
+
+          <div class="lab-method__block">
+            <h3 class="lab-method__heading">Lire le résultat</h3>
+            <table class="lab-table">
+              <caption class="visually-hidden">Les catégories de l’indice</caption>
+              <thead><tr><th scope="col">Indice</th><th scope="col">Résultat</th></tr></thead>
+              <tbody>
+                <tr><td>80 à 100</td><td>Indices de fiabilité élevés</td></tr>
+                <tr><td>60 à 79</td><td>Plutôt crédible</td></tr>
+                <tr><td>40 à 59</td><td>Incertain — preuves insuffisantes</td></tr>
+                <tr><td>20 à 39</td><td>Plusieurs signaux d’alerte</td></tr>
+                <tr><td>0 à 19</td><td>Indices de fiabilité très faibles</td></tr>
+              </tbody>
+            </table>
+            <p class="lab-method__note"><strong>Ce n’est pas une probabilité.</strong> Un indice de 80 ne veut pas dire « vrai à 80 % ». Il dit que les éléments examinés (sources, preuves, raisonnement, précision, langage) sont de bonne qualité. Le laboratoire ne dit jamais « vrai » ou « faux ».</p>
+          </div>
+        </div>
+
+        <div class="lab-method__limits">
+          <h3 class="lab-method__heading">Les limites, dites franchement</h3>
+          <ul class="lab-list" role="list">
+            <li>Gemini peut mal comprendre un texte, surtout s’il est ironique, très technique ou écrit dans une autre langue.</li>
+            <li>La recherche Google ne trouve que ce qui est publié et accessible : une information très récente peut rester « non trouvée ».</li>
+            <li>Le type d’un site (institution, média reconnu, autre) vient d’une liste écrite par notre équipe : un bon site peut manquer à la liste.</li>
+            <li>Les poids des critères sont un choix de notre équipe pour ce prototype, pas une règle officielle.</li>
+            <li>Pour la santé, l’argent ou le droit, le laboratoire ne remplace jamais un professionnel ni une source officielle.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tl-footer">
+    <div class="container tl-footer__inner">
+      <p><span lang="en">THE TRUTH LAB</span>, le laboratoire de l’esprit critique du <span lang="en">MUSEUM 2046</span>, pour le défi A2TS « Info ou intox ? Les maths et l’IA à l’épreuve » de La Nuit de l’Info 2026.</p>
+      <p>Un projet à part, qui utilise la même clé Google Gemini que le musée.</p>
+    </div>
+  </footer>
+
+  <script src="data/laboratoire.js" defer></script>
+  <script src="js/truthlab-config.js" defer></script>
+  <script src="js/api-config.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/laboratoire.js" defer></script>
+</body>
+</html>
